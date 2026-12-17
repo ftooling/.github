@@ -1,0 +1,21 @@
+name: Bug Report
+description: Report broken behavior with reproducible steps
+title: "[bug]: "
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS and version
+      placeholder: Windows 11 / Ubuntu 24.04 / v1.0.0

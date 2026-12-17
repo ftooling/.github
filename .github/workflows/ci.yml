@@ -1,0 +1,31 @@
+name: Org Config CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  hygiene:
+    name: Verify org markdown & hygiene
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check required org files and leak hygiene
+        run: |
+          set -euo pipefail
+          for f in profile/README.md SECURITY.md CODE_OF_CONDUCT.md CONTRIBUTING.md LICENSE; do
+            test -s "$f"
+          done
+          if grep -rnE '(/home/furkan|/Users/furkan|ghp_[A-Za-z0-9]{20,})' .; then
+            echo "Leak found" >&2
+            exit 1
+          fi
+          echo "ORG_HYGIENE_OK"
