@@ -24,7 +24,7 @@ jobs:
           for f in profile/README.md SECURITY.md CODE_OF_CONDUCT.md CONTRIBUTING.md LICENSE; do
             test -s "$f"
           done
-          if grep -rnE '(/home/furkan|/Users/furkan|ghp_[A-Za-z0-9]{20,})' .; then
+          if git grep -nE '(/home/furkan|/Users/furkan|ghp_[A-Za-z0-9]{20,})' -- ':!.github/workflows/ci.yml'; then
             echo "Leak found" >&2
             exit 1
           fi
