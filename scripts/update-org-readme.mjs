@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Furkan Köykıran
-
+//
 // Refresh the ftooling organization profile catalog from the public GitHub API.
 // Every public repository is included automatically so products are balanced;
 // deterministic marker sections keep the diff quiet when nothing changed.
