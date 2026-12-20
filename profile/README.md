@@ -29,7 +29,7 @@ The playful spelling stays optional. Binaries, repositories, installers, and doc
 <!-- AUTO:ECOSYSTEM:START -->
 | Project | What it is | Homepage | Stars | Latest release |
 |---|---|---|---:|---|
-| [**`ftooling/fcode`**](https://github.com/ftooling/fcode) | Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm | [site](https://ftooling.dev/fcode/) | 182 | [`v1.0.1`](https://github.com/ftooling/fcode/releases/tag/v1.0.1) · 2026-12-19 |
+| [**`ftooling/fcode`**](https://github.com/ftooling/fcode) | Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm | [site](https://ftooling.dev/fcode/) | 185 | [`v1.0.2`](https://github.com/ftooling/fcode/releases/tag/v1.0.2) · 2026-12-20 |
 | [**`ftooling/brand`**](https://github.com/ftooling/brand) | Shared brand marks, design tokens, and visual guidelines for ftooling | [site](https://ftooling.dev) | 0 | Active |
 | [**`ftooling/ftooling.github.io`**](https://github.com/ftooling/ftooling.github.io) | Portal site for ftooling at https://ftooling.dev | [site](https://ftooling.dev) | 0 | Active |
 | [**`ftooling/.github`**](https://github.com/ftooling/.github) | Organization profile, governance policies, and templates for ftooling | [site](https://ftooling.dev) | 0 | Active |
@@ -40,16 +40,16 @@ _Refreshed automatically from the public GitHub API. Star counts and release tag
 ## Benchmarks
 
 <!-- AUTO:BENCHMARKS:START -->
-Warm startup median for `--version` on GitHub-hosted Linux and Windows runners (fcode 1.0.1 · generated 2026-12-19).
+Warm startup median for `--version` on GitHub-hosted Linux and Windows runners (fcode 1.0.2 · generated 2026-12-19).
 
 | Tool | Linux | Windows |
 |---|---:|---:|
-| fcode | 1.0 ms | n/a |
-| opencode | 93.0 ms | n/a |
-| claude | n/a | n/a |
-| codex | n/a | n/a |
-| gemini | n/a | n/a |
-| aider | n/a | n/a |
+| fcode | 1.1 ms | 31.3 ms |
+| opencode | 81.5 ms | 196.2 ms |
+| claude | 10.4 ms | 62.3 ms |
+| codex | 36.8 ms | 115.6 ms |
+| gemini | 1291.1 ms | 2642.9 ms |
+| aider | 613.9 ms | 1308.4 ms |
 
 Full tables, cold-start numbers, peak RSS, and footprint measurements live in [`benchmarks/results.json`](https://raw.githubusercontent.com/ftooling/fcode/main/benchmarks/results.json) and the [benchmark report](https://ftooling.dev/fcode/benchmarks).
 <!-- AUTO:BENCHMARKS:END -->
