@@ -1,0 +1,48 @@
+name: Update org README
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [fcode-release, update-ecosystem]
+
+permissions: {}
+
+concurrency:
+  group: update-org-readme
+  cancel-in-progress: true
+
+jobs:
+  update-readme:
+    name: Refresh ecosystem and benchmark sections
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Regenerate profile README
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: "0"
+        run: node scripts/update-org-readme.mjs
+
+      - name: Commit and push when changed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- profile/README.md; then
+            echo "profile/README.md is up to date; nothing to push"
+            exit 0
+          fi
+          git config user.name "Furkan Köykıran"
+          git config user.email "furkankoykiran@gmail.com"
+          git add profile/README.md
+          git commit -m "docs(profile): refresh ecosystem and benchmark sections"
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
