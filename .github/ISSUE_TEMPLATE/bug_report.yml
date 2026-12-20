@@ -1,21 +1,53 @@
-name: Bug Report
+name: Bug report
 description: Report broken behavior with reproducible steps
 title: "[bug]: "
+labels: ["bug", "needs-triage"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for issues in any ftooling repository, or open the issue directly in the affected product repository. Do not include API keys, personal paths, or private source code.
+  - type: dropdown
+    id: repository
+    attributes:
+      label: Repository
+      options:
+        - ftooling/fcode
+        - ftooling/brand
+        - ftooling/ftooling.github.io
+        - ftooling/.github
+        - Other ftooling repository
+    validations:
+      required: true
   - type: textarea
     id: summary
     attributes:
       label: What happened
+      description: Describe the observed behavior and expected behavior.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
+      description: Minimal steps, commands, or inputs.
     validations:
       required: true
   - type: input
     id: env
     attributes:
       label: OS and version
-      placeholder: Windows 11 / Ubuntu 24.04 / v1.0.0
+      placeholder: "Windows 11 x64 / Ubuntu 24.04 x64 / macOS 15 arm64 plus tool version"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Scrubbed diagnostics or logs
+      description: Paste redacted diagnostics only.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recordings
+      description: Redact personal paths, emails, and keys before uploading.

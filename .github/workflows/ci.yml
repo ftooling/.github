@@ -9,25 +9,37 @@ permissions: {}
 
 jobs:
   hygiene:
-    name: Verify org markdown & hygiene
+    name: Verify org markdown and hygiene
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+
+      - name: Install gitleaks
+        run: |
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz" -o gitleaks.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
+          rm -f gitleaks.tar.gz gitleaks
+
       - name: Check required org files and leak hygiene
         run: |
           set -euo pipefail
           for f in profile/README.md SECURITY.md CODE_OF_CONDUCT.md CONTRIBUTING.md LICENSE; do
             test -s "$f"
           done
-          if git grep -nE '(/home/furkan|/Users/furkan|C:\\\\Users\\\\[Ff]urkan|ghp_[A-Za-z0-9]{20,})' -- ':!.github/workflows/ci.yml' ':!scripts/check-org-hygiene.sh'; then
-            echo "Leak found" >&2
-            exit 1
-          fi
           node --check scripts/update-org-readme.mjs
           bash scripts/check-org-hygiene.sh
           echo "ORG_HYGIENE_OK"
+
+      - name: Workflow hardening
+        run: |
+          set -euo pipefail
+          cargo install zizmor --locked
+          zizmor .github/workflows

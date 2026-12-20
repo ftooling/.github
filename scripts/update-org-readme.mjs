@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Furkan Köykıran
-
-// Refresh the ftooling organization profile README from the public GitHub API
-// and the neutral fcode benchmark JSON. Deterministic marker sections keep the
-// diff quiet when nothing changed.
+//
+// Refresh the ftooling organization profile catalog from the public GitHub API.
+// Every public repository is included automatically so products are balanced;
+// deterministic marker sections keep the diff quiet when nothing changed.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -13,12 +13,8 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const README_PATH = resolve(ROOT, "profile/README.md");
 const ORG = "ftooling";
-const FCODE_REPO = "fcode";
-const BENCH_URL = `https://raw.githubusercontent.com/${ORG}/${FCODE_REPO}/main/benchmarks/results.json`;
 const ECOSYSTEM_START = "<!-- AUTO:ECOSYSTEM:START -->";
 const ECOSYSTEM_END = "<!-- AUTO:ECOSYSTEM:END -->";
-const BENCH_START = "<!-- AUTO:BENCHMARKS:START -->";
-const BENCH_END = "<!-- AUTO:BENCHMARKS:END -->";
 
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
 const dryRun = process.argv.includes("--dry-run") || process.env.DRY_RUN === "1";
@@ -57,16 +53,6 @@ async function fetchJson(url) {
   return response.json();
 }
 
-async function fetchText(url) {
-  const headers = { "User-Agent": "ftooling-org-readme-updater" };
-  if (token && url.startsWith("https://api.github.com/")) {
-    headers.Authorization = `Bearer ${token}`;
-  }
-  const response = await fetch(url, { headers });
-  if (!response.ok) throw new Error(`${url} -> HTTP ${response.status}`);
-  return response.text();
-}
-
 async function loadRepos() {
   const repos = [];
   for (let page = 1; page <= 5; page += 1) {
@@ -77,12 +63,14 @@ async function loadRepos() {
     repos.push(...batch);
     if (batch.length < 100) break;
   }
-  const priority = [FCODE_REPO, "brand", "ftooling.github.io", ".github"];
+  // Keep org infrastructure first, then sort products alphabetically instead
+  // of giving any one product permanent top billing.
+  const infrastructure = ["brand", ".github", "ftooling.github.io"];
   return repos
     .filter((repo) => !repo.private && !repo.archived)
     .sort((left, right) => {
-      const leftIndex = priority.indexOf(left.name);
-      const rightIndex = priority.indexOf(right.name);
+      const leftIndex = infrastructure.indexOf(left.name);
+      const rightIndex = infrastructure.indexOf(right.name);
       if (leftIndex !== -1 || rightIndex !== -1) {
         return (leftIndex === -1 ? 999 : leftIndex) - (rightIndex === -1 ? 999 : rightIndex);
       }
@@ -111,9 +99,7 @@ function renderEcosystem(repos, releases) {
     const release = releases.get(repo.name);
     const description = escapeCell(repo.description || "Source repository.");
     const homepage = repo.homepage ? String(repo.homepage).trim() : "";
-    const homepageCell = homepage
-      ? `[site](${homepage})`
-      : "";
+    const homepageCell = homepage ? `[site](${homepage})` : "";
     const releaseCell = release && release.tag
       ? `[\`${release.tag}\`](${release.url})${release.published ? ` · ${release.published}` : ""}`
       : "Active";
@@ -125,59 +111,8 @@ function renderEcosystem(repos, releases) {
     "|---|---|---|---:|---|",
     ...rows,
     "",
-    "_Refreshed automatically from the public GitHub API. Star counts and release tags are read at generation time._",
+    "_Refreshed automatically from the public GitHub API. Every public repository is included; new tools join the catalog without editing this page._",
     ECOSYSTEM_END,
-  ].join("\n");
-}
-
-function benchmarkMedian(results, tool, commandSuffix) {
-  const rows = Array.isArray(results?.warm_startup) ? results.warm_startup : [];
-  const match = rows.find((row) => {
-    const command = String(row?.command ?? "");
-    return command === `${tool} ${commandSuffix}` || command.startsWith(`${tool} `);
-  });
-  if (!match) return null;
-  const median = Number(match.median_ms);
-  if (!Number.isFinite(median)) return null;
-  const rss = Number(match.peak_rss_bytes);
-  return {
-    median,
-    rss: Number.isFinite(rss) && rss > 0 ? rss : null,
-    exitOk: match.exit_ok !== false,
-  };
-}
-
-function formatNumber(value, digits = 1) {
-  return Number(value).toFixed(digits);
-}
-
-function renderBenchmarks(linux, windows) {
-  const tools = ["fcode", "opencode", "claude", "codex", "gemini", "aider"];
-  const rows = tools.map((tool) => {
-    const l = benchmarkMedian(linux, tool, "--version");
-    const w = benchmarkMedian(windows, tool, "--version");
-    const lCell = l && l.exitOk ? `${formatNumber(l.median)} ms` : "n/a";
-    const wCell = w && w.exitOk ? `${formatNumber(w.median)} ms` : "n/a";
-    return `| ${tool} | ${lCell} | ${wCell} |`;
-  });
-  const release = clean(linux?.release ?? windows?.release ?? "");
-  const generated = formatDate(linux?.generated_at ?? windows?.generated_at ?? "");
-  const provenance = [
-    release ? `fcode ${release}` : "",
-    generated ? `generated ${generated}` : "",
-  ]
-    .filter(Boolean)
-    .join(" · ");
-  return [
-    BENCH_START,
-    `Warm startup median for \`--version\` on GitHub-hosted Linux and Windows runners${provenance ? ` (${provenance})` : ""}.`,
-    "",
-    "| Tool | Linux | Windows |",
-    "|---|---:|---:|",
-    ...rows,
-    "",
-    "Full tables, cold-start numbers, peak RSS, and footprint measurements live in [`benchmarks/results.json`](https://raw.githubusercontent.com/ftooling/fcode/main/benchmarks/results.json) and the [benchmark report](https://ftooling.dev/fcode/benchmarks).",
-    BENCH_END,
   ].join("\n");
 }
 
@@ -196,15 +131,7 @@ function replaceMarkedSection(markdown, startMarker, endMarker, replacement, fal
 }
 
 async function main() {
-  const [repos, linuxResults, windowsResults] = await Promise.all([
-    loadRepos(),
-    fetchText(BENCH_URL)
-      .then((text) => JSON.parse(text))
-      .catch(() => null),
-    fetchText("https://raw.githubusercontent.com/ftooling/fcode/main/benchmarks/results-windows.json")
-      .then((text) => JSON.parse(text))
-      .catch(() => null),
-  ]);
+  const repos = await loadRepos();
   if (repos.length === 0) throw new Error("no public repositories returned by GitHub");
   const releases = new Map();
   await Promise.all(
@@ -212,23 +139,13 @@ async function main() {
       releases.set(repo.name, await loadLatestRelease(repo.name));
     }),
   );
-  const windows =
-    windowsResults ??
-    (linuxResults && typeof linuxResults.windows === "object" ? linuxResults.windows : null);
   const original = readFileSync(README_PATH, "utf8");
-  let updated = replaceMarkedSection(
+  const updated = replaceMarkedSection(
     original,
     ECOSYSTEM_START,
     ECOSYSTEM_END,
     renderEcosystem(repos, releases),
-    "Ecosystem",
-  );
-  updated = replaceMarkedSection(
-    updated,
-    BENCH_START,
-    BENCH_END,
-    renderBenchmarks(linuxResults, windows),
-    "Benchmarks",
+    "Tools & products",
   );
   const changed = updated !== original;
   if (dryRun) {
