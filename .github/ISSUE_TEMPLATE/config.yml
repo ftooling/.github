@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Security Vulnerability (Private)
-    url: https://ftooling.dev
-    about: Email security@ftooling.dev or use GitHub Private Vulnerability Reporting.
   - name: Documentation
-    url: https://ftooling.dev/fcode/
-    about: Read guides, standards, and troubleshooting at ftooling.dev/fcode.
+    url: https://ftooling.dev
+    about: Guides, product documentation, standards, and troubleshooting.
+  - name: Report a security vulnerability privately
+    url: https://github.com/ftooling/.github/security/advisories/new
+    about: Report vulnerabilities through GitHub Security Advisories or security@ftooling.dev.
+  - name: Contributing guide
+    url: https://github.com/ftooling/.github/blob/main/CONTRIBUTING.md
+    about: Review verification gates and learn how to claim good first issues across ftooling repositories.

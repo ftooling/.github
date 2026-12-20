@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Org markdown and scripts use explicit synthetic examples only"
+paths = [
+  '''node_modules/''',
+  '''target/''',
+  '''\.git/''',
+]
