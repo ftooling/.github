@@ -7,7 +7,7 @@
 
 <h1 align="center">ftooling</h1>
 
-<p align="center">Native developer tools built in Rust — fast, auditable, local-first.</p>
+<p align="center">Native developer tools built in Rust. Fast, auditable, local-first.</p>
 
 <p align="center">
   <a href="https://ftooling.dev">ftooling.dev</a> ·
@@ -18,16 +18,44 @@
 
 ---
 
-## Repositories
+## About the name
 
-| Project | What it is | Status |
-|---|---|---|
-| [**`ftooling/fcode`**](https://github.com/ftooling/fcode) | Native Rust coding-agent harness — one event-sourced daemon behind a CLI, Ratatui TUI, Tauri v2 Desktop app, MCP (`2026-07-28`), ACP v1/v2, and built-in `/swarm`. | [`v1.0.0`](https://github.com/ftooling/fcode/releases/tag/v1.0.0) |
-| [**`ftooling/brand`**](https://github.com/ftooling/brand) | Shared parent brand marks, 32-bit RGBA icons, and Obsidian/Paper design tokens used across our apps and web properties. | Active |
-| [**`ftooling/ftooling.github.io`**](https://github.com/ftooling/ftooling.github.io) | Portal and root web presence at [`https://ftooling.dev`](https://ftooling.dev). | Live |
+The formal name is `ftooling`, which is what shows up in package IDs, DNS records, and enterprise allowlists. Around the kitchen table it also answers to `f*cktooling` when a release build misbehaves at 2 AM. The flagship harness `fcode` carries the same split personality: crisp `fcode` on the surface, a quiet `f*ckcode` reveal on hover.
+
+The playful spelling stays optional. Binaries, repositories, installers, and docs keep the plain `ftooling` and `fcode` names so downloads, proxies, and search results never get in the way.
+
+## Ecosystem
+
+<!-- AUTO:ECOSYSTEM:START -->
+| Project | What it is | Homepage | Stars | Latest release |
+|---|---|---|---:|---|
+| [**`ftooling/fcode`**](https://github.com/ftooling/fcode) | Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm | [site](https://ftooling.dev/fcode/) | 182 | [`v1.0.1`](https://github.com/ftooling/fcode/releases/tag/v1.0.1) · 2026-12-19 |
+| [**`ftooling/brand`**](https://github.com/ftooling/brand) | Shared brand marks, design tokens, and visual guidelines for ftooling | [site](https://ftooling.dev) | 0 | Active |
+| [**`ftooling/ftooling.github.io`**](https://github.com/ftooling/ftooling.github.io) | Portal site for ftooling at https://ftooling.dev | [site](https://ftooling.dev) | 0 | Active |
+| [**`ftooling/.github`**](https://github.com/ftooling/.github) | Organization profile, governance policies, and templates for ftooling | [site](https://ftooling.dev) | 0 | Active |
+
+_Refreshed automatically from the public GitHub API. Star counts and release tags are read at generation time._
+<!-- AUTO:ECOSYSTEM:END -->
+
+## Benchmarks
+
+<!-- AUTO:BENCHMARKS:START -->
+Warm startup median for `--version` on GitHub-hosted Linux and Windows runners (fcode 1.0.1 · generated 2026-12-19).
+
+| Tool | Linux | Windows |
+|---|---:|---:|
+| fcode | 1.0 ms | n/a |
+| opencode | 93.0 ms | n/a |
+| claude | n/a | n/a |
+| codex | n/a | n/a |
+| gemini | n/a | n/a |
+| aider | n/a | n/a |
+
+Full tables, cold-start numbers, peak RSS, and footprint measurements live in [`benchmarks/results.json`](https://raw.githubusercontent.com/ftooling/fcode/main/benchmarks/results.json) and the [benchmark report](https://ftooling.dev/fcode/benchmarks).
+<!-- AUTO:BENCHMARKS:END -->
 
 ## Principles
 
-- **Single runtime, multiple front ends:** no Python, Node.js, or Electron wrappers on core agent loops.
-- **Explicit security boundaries:** hash-anchored file edits, SSRF-guarded remote MCP/web calls, and zero hidden provider fallbacks.
+- **One runtime, several front ends:** the core agent loop stays in Rust. No Python, Node.js, or Electron wrappers.
+- **Explicit security boundaries:** hash-anchored file edits, SSRF-guarded remote MCP and web calls, and zero hidden provider fallbacks.
 - **Reproducible evidence:** shipped claims tie back to open tests and committed benchmark JSON files.

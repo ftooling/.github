@@ -24,8 +24,10 @@ jobs:
           for f in profile/README.md SECURITY.md CODE_OF_CONDUCT.md CONTRIBUTING.md LICENSE; do
             test -s "$f"
           done
-          if git grep -nE '(/home/furkan|/Users/furkan|ghp_[A-Za-z0-9]{20,})' -- ':!.github/workflows/ci.yml'; then
+          if git grep -nE '(/home/furkan|/Users/furkan|C:\\\\Users\\\\[Ff]urkan|ghp_[A-Za-z0-9]{20,})' -- ':!.github/workflows/ci.yml' ':!scripts/check-org-hygiene.sh'; then
             echo "Leak found" >&2
             exit 1
           fi
+          node --check scripts/update-org-readme.mjs
+          bash scripts/check-org-hygiene.sh
           echo "ORG_HYGIENE_OK"
