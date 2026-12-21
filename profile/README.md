@@ -45,11 +45,14 @@ Product-specific benchmarks, release evidence, and issue trackers live in each p
 - **Explicit security boundaries:** least-privilege capabilities, SSRF guards, and no hidden provider fallbacks.
 - **Reproducible evidence:** shipped claims tie back to open tests, CI gates, and committed benchmark data.
 - **Local-first by default:** project data and credentials stay on the machine; telemetry is opt-in only and respects `DO_NOT_TRACK=1`.
+- **English-only source policy:** source comments, identifiers, logs, error messages, and commits are English across the organization; localization tables and localized docs are exempt.
+- **Code signing:** code signing activates once SignPath Foundation approval is complete. Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Until then releases are verified with published SHA-256 checksums.
 
 ## Community
 
 - Read [CONTRIBUTING.md](https://github.com/ftooling/.github/blob/main/CONTRIBUTING.md) before opening a pull request.
 - Report security issues privately through [GitHub Security Advisories](https://github.com/ftooling/.github/security/advisories/new) or `security@ftooling.dev`.
+- Read the [Support guide](https://github.com/ftooling/.github/blob/main/SUPPORT.md) for issue, discussion, licensing, and security channels.
 - Follow the [Code of Conduct](https://github.com/ftooling/.github/blob/main/CODE_OF_CONDUCT.md).
 - Browse repositories and releases at [github.com/ftooling](https://github.com/ftooling).
 

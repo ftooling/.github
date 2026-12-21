@@ -1,0 +1,8 @@
+# Organization configuration, profile, policy, and workflow files require
+# maintainer review.
+* @ftooling/maintainers
+/.github/ @ftooling/maintainers
+/profile/ @ftooling/maintainers
+/SECURITY.md @ftooling/maintainers
+/CONTRIBUTING.md @ftooling/maintainers
+/scripts/ @ftooling/maintainers
