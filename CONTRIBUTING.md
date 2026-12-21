@@ -8,3 +8,13 @@ All repositories under `ftooling` accept work via feature branches and pull requ
 - Use structured issue forms. Issues labeled `good first issue` or `help wanted` are open for community contribution; comment `/assign` on eligible issues in product repositories to claim one.
 - Keep commits free of AI/bot attribution trailers and local scratch files.
 - Open product-specific changes in the owning repository; use this repository for organization-wide governance, templates, and profile content.
+
+## Language policy
+
+Source comments, identifiers, log messages, error messages, workflow comments, and commit messages MUST be written in English across every repository in the organization. Only localization tables and explicit localized documentation may contain non-Latin scripts. Unicode box-drawing characters, symbols, and UI icons remain allowed.
+
+Run the product repository's source-language guard (for `fcode`, `scripts/check-source-language.sh`) before opening a pull request.
+
+## Code signing
+
+Release artifacts are built by GitHub Actions from tagged commits with pinned actions, least-privilege permissions, and published SHA-256 checksums. For `fcode`, code signing activates once SignPath Foundation approval is complete. Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Until then release artifacts remain unsigned and are verified through published checksums.

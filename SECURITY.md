@@ -11,6 +11,13 @@ Report suspected vulnerabilities privately:
 
 Do not open public issues with exploit code or target details. We aim to acknowledge reports within 48 hours and coordinate a fix before public disclosure.
 
+## Code Signing Policy
+
+- **Roles:** maintainers own source, release workflow, and signing approvals; GitHub Actions builds tagged release artifacts; SignPath Foundation reviews and approves code signing.
+- **Pipeline:** product release workflows build artifacts from tagged commits with pinned actions, least-privilege permissions, and published `SHA256SUMS.txt` checksums.
+- **Status:** code signing activates once SignPath Foundation approval is complete. Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Until then release artifacts are unsigned and verified through published SHA-256 checksums.
+- **Privacy:** [https://ftooling.dev/fcode/privacy](https://ftooling.dev/fcode/privacy).
+
 ## Privacy & local-first defaults
 
 `ftooling` tools store state locally by default (`XDG` directories on Linux/macOS, Known Folders on Windows). Crash/diagnostic telemetry is opt-in only, scrubs credentials/paths before transmission, and respects `DO_NOT_TRACK=1`.
