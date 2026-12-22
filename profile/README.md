@@ -32,7 +32,7 @@ The formal name is `ftooling`, which is what shows up in package IDs, DNS record
 | [**`ftooling/brand`**](https://github.com/ftooling/brand) | Shared brand marks, design tokens, and visual guidelines for ftooling | [site](https://ftooling.dev) | 0 | Active |
 | [**`ftooling/.github`**](https://github.com/ftooling/.github) | Organization profile, governance policies, and templates for ftooling | [site](https://ftooling.dev) | 0 | Active |
 | [**`ftooling/ftooling.github.io`**](https://github.com/ftooling/ftooling.github.io) | Portal site for ftooling at https://ftooling.dev | [site](https://ftooling.dev) | 0 | Active |
-| [**`ftooling/fcode`**](https://github.com/ftooling/fcode) | Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm | [site](https://ftooling.dev/fcode/) | 204 | [`v1.0.5`](https://github.com/ftooling/fcode/releases/tag/v1.0.5) · 2026-12-22 |
+| [**`ftooling/fcode`**](https://github.com/ftooling/fcode) | Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm | [site](https://ftooling.dev/fcode/) | 275 | [`v1.0.5`](https://github.com/ftooling/fcode/releases/tag/v1.0.5) · 2026-12-22 |
 
 _Refreshed automatically from the public GitHub API. Every public repository is included; new tools join the catalog without editing this page._
 <!-- AUTO:ECOSYSTEM:END -->
