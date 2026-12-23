@@ -32,7 +32,7 @@ The formal name is `ftooling`, which is what shows up in package IDs, DNS record
 | [**`ftooling/brand`**](https://github.com/ftooling/brand) | Shared brand marks, design tokens, and visual guidelines for ftooling | [site](https://ftooling.dev) | 0 | Active |
 | [**`ftooling/.github`**](https://github.com/ftooling/.github) | Organization profile, governance policies, and templates for ftooling | [site](https://ftooling.dev) | 0 | Active |
 | [**`ftooling/ftooling.github.io`**](https://github.com/ftooling/ftooling.github.io) | Portal site for ftooling at https://ftooling.dev | [site](https://ftooling.dev) | 0 | Active |
-| [**`ftooling/fcode`**](https://github.com/ftooling/fcode) | Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm | [site](https://ftooling.dev/fcode/) | 349 | [`v1.0.5`](https://github.com/ftooling/fcode/releases/tag/v1.0.5) · 2026-12-22 |
+| [**`ftooling/fcode`**](https://github.com/ftooling/fcode) | Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm | [site](https://ftooling.dev/fcode/) | 349 | [`v1.0.6`](https://github.com/ftooling/fcode/releases/tag/v1.0.6) · 2026-12-23 |
 | [**`ftooling/fmath`**](https://github.com/ftooling/fmath) | Proof-carrying exact math and formal verification vertical for fcode |  | 0 | Active |
 | [**`ftooling/fsecurity`**](https://github.com/ftooling/fsecurity) | Scope-bound security audit, pentest and disclosure vertical for fcode |  | 0 | Active |
 | [**`ftooling/vertical-template`**](https://github.com/ftooling/vertical-template) | Reusable ftooling vertical pack template for fcode |  | 0 | Active |
