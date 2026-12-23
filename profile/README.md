@@ -29,13 +29,13 @@ The formal name is `ftooling`, which is what shows up in package IDs, DNS record
 <!-- AUTO:ECOSYSTEM:START -->
 | Project | What it is | Homepage | Stars | Latest release |
 |---|---|---|---:|---|
-| [**`ftooling/brand`**](https://github.com/ftooling/brand) | Shared brand marks, design tokens, and visual guidelines for ftooling | [site](https://ftooling.dev) | 0 | Active |
-| [**`ftooling/.github`**](https://github.com/ftooling/.github) | Organization profile, governance policies, and templates for ftooling | [site](https://ftooling.dev) | 0 | Active |
-| [**`ftooling/ftooling.github.io`**](https://github.com/ftooling/ftooling.github.io) | Portal site for ftooling at https://ftooling.dev | [site](https://ftooling.dev) | 0 | Active |
+| [**`ftooling/brand`**](https://github.com/ftooling/brand) | Shared brand marks, design tokens, and visual guidelines for ftooling | [site](https://ftooling.dev) | 0 | Source only |
+| [**`ftooling/.github`**](https://github.com/ftooling/.github) | Organization profile, governance policies, and templates for ftooling | [site](https://ftooling.dev) | 0 | Source only |
+| [**`ftooling/ftooling.github.io`**](https://github.com/ftooling/ftooling.github.io) | Portal site for ftooling at https://ftooling.dev | [site](https://ftooling.dev) | 0 | Source only |
 | [**`ftooling/fcode`**](https://github.com/ftooling/fcode) | Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm | [site](https://ftooling.dev/fcode/) | 349 | [`v1.0.6`](https://github.com/ftooling/fcode/releases/tag/v1.0.6) · 2026-12-23 |
-| [**`ftooling/fmath`**](https://github.com/ftooling/fmath) | Proof-carrying exact math and formal verification vertical for fcode |  | 0 | Active |
-| [**`ftooling/fsecurity`**](https://github.com/ftooling/fsecurity) | Scope-bound security audit, pentest and disclosure vertical for fcode |  | 0 | Active |
-| [**`ftooling/vertical-template`**](https://github.com/ftooling/vertical-template) | Reusable ftooling vertical pack template for fcode |  | 0 | Active |
+| [**`ftooling/fmath`**](https://github.com/ftooling/fmath) | Proof-carrying exact math and formal verification vertical for fcode | [site](https://ftooling.dev) | 0 | [`v0.1.0`](https://github.com/ftooling/fmath/releases/tag/v0.1.0) · 2026-12-23 |
+| [**`ftooling/fsecurity`**](https://github.com/ftooling/fsecurity) | Scope-bound security audit, pentest and disclosure vertical for fcode | [site](https://ftooling.dev) | 0 | [`v0.1.0`](https://github.com/ftooling/fsecurity/releases/tag/v0.1.0) · 2026-12-23 |
+| [**`ftooling/vertical-template`**](https://github.com/ftooling/vertical-template) | Reusable ftooling vertical pack template for fcode | [site](https://ftooling.dev) | 0 | [`v0.1.0`](https://github.com/ftooling/vertical-template/releases/tag/v0.1.0) · 2026-12-23 |
 
 _Refreshed automatically from the public GitHub API. Every public repository is included; new tools join the catalog without editing this page._
 <!-- AUTO:ECOSYSTEM:END -->
@@ -49,7 +49,7 @@ Product-specific benchmarks, release evidence, and issue trackers live in each p
 - **Reproducible evidence:** shipped claims tie back to open tests, CI gates, and committed benchmark data.
 - **Local-first by default:** project data and credentials stay on the machine; telemetry is opt-in only and respects `DO_NOT_TRACK=1`.
 - **English-only source policy:** source comments, identifiers, logs, error messages, and commits are English across the organization; localization tables and localized docs are exempt.
-- **Code signing:** code signing activates once SignPath Foundation approval is complete. Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Until then releases are verified with published SHA-256 checksums.
+- **Code signing:** SignPath Foundation has approved `fcode` for free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). GitHub Actions test-signing is verified with the self-signed test certificate. Production Authenticode signing activates once the SignPath HSM release certificate is issued; until then `fcode` releases are verified with published SHA-256 checksums (`SHA256SUMS.txt`).
 
 ## Community
 

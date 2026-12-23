@@ -99,10 +99,12 @@ function renderEcosystem(repos, releases) {
     const release = releases.get(repo.name);
     const description = escapeCell(repo.description || "Source repository.");
     const homepage = repo.homepage ? String(repo.homepage).trim() : "";
-    const homepageCell = homepage ? `[site](${homepage})` : "";
+    const homepageCell = homepage
+      ? `[site](${homepage})`
+      : `[repo](${repo.html_url})`;
     const releaseCell = release && release.tag
       ? `[\`${release.tag}\`](${release.url})${release.published ? ` · ${release.published}` : ""}`
-      : "Active";
+      : "Source only";
     return `| [**\`${ORG}/${repo.name}\`**](${repo.html_url}) | ${description} | ${homepageCell} | ${Number(repo.stargazers_count ?? 0)} | ${releaseCell} |`;
   });
   return [
