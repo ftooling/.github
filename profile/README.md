@@ -29,13 +29,14 @@ The formal name is `ftooling`, which is what shows up in package IDs, DNS record
 <!-- AUTO:ECOSYSTEM:START -->
 | Project | What it is | Homepage | Stars | Latest release |
 |---|---|---|---:|---|
-| [**`ftooling/brand`**](https://github.com/ftooling/brand) | Shared brand marks, design tokens, and visual guidelines for ftooling | [site](https://ftooling.dev) | 0 | Source only |
-| [**`ftooling/.github`**](https://github.com/ftooling/.github) | Organization profile, governance policies, and templates for ftooling | [site](https://ftooling.dev) | 0 | Source only |
-| [**`ftooling/ftooling.github.io`**](https://github.com/ftooling/ftooling.github.io) | Portal site for ftooling at https://ftooling.dev | [site](https://ftooling.dev) | 0 | Source only |
+| [**`ftooling/brand`**](https://github.com/ftooling/brand) | Shared brand marks, design tokens, and visual guidelines for ftooling | [site](https://ftooling.dev) | 1 | Source only |
+| [**`ftooling/.github`**](https://github.com/ftooling/.github) | Organization profile, governance policies, and templates for ftooling | [site](https://ftooling.dev) | 1 | Source only |
+| [**`ftooling/ftooling.github.io`**](https://github.com/ftooling/ftooling.github.io) | Portal site for ftooling at https://ftooling.dev | [site](https://ftooling.dev) | 1 | Source only |
 | [**`ftooling/fcode`**](https://github.com/ftooling/fcode) | Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm | [site](https://ftooling.dev/fcode/) | 349 | [`v1.0.6`](https://github.com/ftooling/fcode/releases/tag/v1.0.6) · 2026-12-23 |
-| [**`ftooling/fmath`**](https://github.com/ftooling/fmath) | Proof-carrying exact math and formal verification vertical for fcode | [site](https://ftooling.dev) | 0 | [`v0.1.0`](https://github.com/ftooling/fmath/releases/tag/v0.1.0) · 2026-12-23 |
-| [**`ftooling/fsecurity`**](https://github.com/ftooling/fsecurity) | Scope-bound security audit, pentest and disclosure vertical for fcode | [site](https://ftooling.dev) | 0 | [`v0.1.0`](https://github.com/ftooling/fsecurity/releases/tag/v0.1.0) · 2026-12-23 |
-| [**`ftooling/vertical-template`**](https://github.com/ftooling/vertical-template) | Reusable ftooling vertical pack template for fcode | [site](https://ftooling.dev) | 0 | [`v0.1.0`](https://github.com/ftooling/vertical-template/releases/tag/v0.1.0) · 2026-12-23 |
+| [**`ftooling/fmath`**](https://github.com/ftooling/fmath) | Proof-carrying exact math and formal verification vertical for fcode | [site](https://ftooling.dev) | 1 | [`v0.1.0`](https://github.com/ftooling/fmath/releases/tag/v0.1.0) · 2026-12-23 |
+| [**`ftooling/freverse`**](https://github.com/ftooling/freverse) | Static-first binary analysis and reverse engineering vertical for fcode | [site](https://ftooling.dev) | 1 | [`v0.1.0`](https://github.com/ftooling/freverse/releases/tag/v0.1.0) · 2026-12-23 |
+| [**`ftooling/fsecurity`**](https://github.com/ftooling/fsecurity) | Scope-bound security audit, pentest and disclosure vertical for fcode | [site](https://ftooling.dev) | 1 | [`v0.1.0`](https://github.com/ftooling/fsecurity/releases/tag/v0.1.0) · 2026-12-23 |
+| [**`ftooling/vertical-template`**](https://github.com/ftooling/vertical-template) | Reusable ftooling vertical pack template for fcode | [site](https://ftooling.dev) | 1 | [`v0.1.0`](https://github.com/ftooling/vertical-template/releases/tag/v0.1.0) · 2026-12-23 |
 
 _Refreshed automatically from the public GitHub API. Every public repository is included; new tools join the catalog without editing this page._
 <!-- AUTO:ECOSYSTEM:END -->
