@@ -17,4 +17,4 @@ Run the product repository's source-language guard (for `fcode`, `scripts/check-
 
 ## Code signing
 
-Release artifacts are built by GitHub Actions from tagged commits with pinned actions, least-privilege permissions, and published SHA-256 checksums. For `fcode`, code signing activates once SignPath Foundation approval is complete. Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Until then release artifacts remain unsigned and are verified through published checksums.
+Release artifacts are built by GitHub Actions from tagged commits with pinned actions, least-privilege permissions, and published SHA-256 checksums. SignPath Foundation has approved `fcode` for free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). GitHub Actions test-signing is verified with the self-signed test certificate. Production Authenticode signing activates once the SignPath HSM release certificate is issued; until then `fcode` releases are verified with published SHA-256 checksums (`SHA256SUMS.txt`).

@@ -13,9 +13,9 @@ Do not open public issues with exploit code or target details. We aim to acknowl
 
 ## Code Signing Policy
 
-- **Roles:** maintainers own source, release workflow, and signing approvals; GitHub Actions builds tagged release artifacts; SignPath Foundation reviews and approves code signing.
+- **Roles:** maintainers own source, release workflow, and signing approvals; GitHub Actions builds tagged release artifacts; SignPath Foundation provides the code signing certificate.
 - **Pipeline:** product release workflows build artifacts from tagged commits with pinned actions, least-privilege permissions, and published `SHA256SUMS.txt` checksums.
-- **Status:** code signing activates once SignPath Foundation approval is complete. Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Until then release artifacts are unsigned and verified through published SHA-256 checksums.
+- **Status:** SignPath Foundation has approved `fcode` for free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). GitHub Actions test-signing is verified with the self-signed test certificate. Production Authenticode signing activates once the SignPath HSM release certificate is issued; until then `fcode` releases are verified with published SHA-256 checksums (`SHA256SUMS.txt`).
 - **Privacy:** [https://ftooling.dev/fcode/privacy](https://ftooling.dev/fcode/privacy).
 
 ## Privacy & local-first defaults
