@@ -43,6 +43,8 @@ _Refreshed automatically from the public GitHub API. Every public repository is 
 
 Product-specific benchmarks, release evidence, and issue trackers live in each product repository. For example, `fcode` publishes reproducible benchmark results in its [benchmark report](https://ftooling.dev/fcode/benchmarks).
 
+Architecture notes and engineering deep dives live on the bilingual [engineering blog](https://ftooling.dev/blog/) (Turkish: [tr/blog](https://ftooling.dev/tr/blog/)); machine-readable indexes are at [llms.txt](https://ftooling.dev/llms.txt) and [llms-full.txt](https://ftooling.dev/llms-full.txt).
+
 ## Engineering standards
 
 - **Native Rust core:** tools stay fast, auditable, and free of Python, Node.js, or Electron runtime wrappers where practical.
