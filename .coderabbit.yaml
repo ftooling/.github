@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Furkan Köykıran
+inheritance: true
+
+reviews:
+  path_instructions:
+    - path: "profile/README.md"
+      instructions: |
+        Keep organization links, repository names, and release status truthful and aligned with shipped releases.
+        Avoid unverified claims, sponsor placeholders, or U+2014 em-dashes.
+    - path: ".github/ISSUE_TEMPLATE/**"
+      instructions: |
+        Keep issue forms clear, minimal, and free of requests for secrets, tokens, or private infrastructure details.
+    - path: ".github/PULL_REQUEST_TEMPLATE.md"
+      instructions: |
+        Keep PR verification checkboxes accurate and aligned with organization CI and hygiene policies.
