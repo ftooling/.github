@@ -14,16 +14,21 @@ on:
 
 permissions: {}
 
-# One command at a time per issue, so two /assign comments that arrive at the
-# same moment queue instead of claiming the issue twice.
-concurrency:
-  group: assign-${{ github.event.issue.number }}
-  cancel-in-progress: false
-
 jobs:
   assign:
     name: Safe /assign and /unassign
-    if: github.event.issue.pull_request == null
+    # Only /assign and /unassign comments from people join the job, so ordinary
+    # comments never wait in the group and never cancel a pending command.
+    if: >-
+      github.event.issue.pull_request == null &&
+      github.event.comment.user.type != 'Bot' &&
+      (contains(github.event.comment.body, '/assign') || contains(github.event.comment.body, '/unassign'))
+    # One command at a time per issue, so two /assign comments that arrive at the
+    # same moment queue instead of claiming the issue twice. queue: max keeps up
+    # to 100 pending runs instead of replacing the only pending one.
+    concurrency:
+      group: assign-${{ github.event.issue.number }}
+      queue: max
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
