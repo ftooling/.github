@@ -23,11 +23,12 @@ jobs:
       github.event.issue.pull_request == null &&
       github.event.comment.user.type != 'Bot' &&
       (contains(github.event.comment.body, '/assign') || contains(github.event.comment.body, '/unassign'))
-    # One command at a time per issue, so two /assign comments that arrive at the
-    # same moment queue instead of claiming the issue twice. queue: max keeps up
-    # to 100 pending runs instead of replacing the only pending one.
+    # One command at a time for the whole repository, so two /assign comments
+    # that arrive at the same moment cannot claim one issue twice or let one
+    # person pass the open-issue limit. queue: max keeps up to 100 pending runs
+    # instead of replacing the only pending one.
     concurrency:
-      group: assign-${{ github.event.issue.number }}
+      group: assign
       queue: max
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -92,12 +93,12 @@ jobs:
             gh issue comment "${ISSUE_NUMBER}" --body "This issue is already assigned to @${assignees}. Please pick another open issue with \`help wanted\` or \`good first issue\`." >/dev/null 2>&1 || true
             exit 0
           fi
-          query="repo:${GH_REPO} is:issue is:open assignee:${COMMENTER}"
-          encoded="$(jq -rn --arg q "${query}" '$q|@uri')"
-          if ! active="$(gh api "search/issues?q=${encoded}" --jq '.total_count // 0')"; then
+          login_encoded="$(jq -rn --arg login "${COMMENTER}" '$login|@uri')"
+          if ! issues="$(gh api "repos/${GH_REPO}/issues?assignee=${login_encoded}&state=open&per_page=100")"; then
             gh issue comment "${ISSUE_NUMBER}" --body "I could not check your open assigned issues right now. Please try again in a few minutes." >/dev/null 2>&1 || true
             exit 1
           fi
+          active="$(jq '[.[] | select(.pull_request == null)] | length' <<<"${issues}")"
           if [ "${active}" -ge 2 ]; then
             gh issue comment "${ISSUE_NUMBER}" --body "You already have ${active} open assigned issues. Please finish or hand those back before claiming another one." >/dev/null 2>&1 || true
             exit 0
