@@ -52,7 +52,7 @@ Repositories squash-merge and delete the branch after the merge.
   that worked before stops working or needs a change by the user. While a
   project is `0.x`, a breaking change raises MINOR.
 - Pull request titles decide the release: `feat` means at least MINOR, and `!` or
-  `BREAKING CHANGE` means MAJOR.
+  `BREAKING CHANGE` means MAJOR, or MINOR while the project is `0.x`.
 - Features are collected into one MINOR release. An urgent fix gets its own
   PATCH release.
 - Every release has a tag, notes and a changelog entry. A published tag never
