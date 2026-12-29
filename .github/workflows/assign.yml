@@ -94,7 +94,10 @@ jobs:
           fi
           query="repo:${GH_REPO} is:issue is:open assignee:${COMMENTER}"
           encoded="$(jq -rn --arg q "${query}" '$q|@uri')"
-          active="$(gh api "search/issues?q=${encoded}" --jq '.total_count // 0' 2>/dev/null || echo 0)"
+          if ! active="$(gh api "search/issues?q=${encoded}" --jq '.total_count // 0')"; then
+            gh issue comment "${ISSUE_NUMBER}" --body "I could not check your open assigned issues right now. Please try again in a few minutes." >/dev/null 2>&1 || true
+            exit 1
+          fi
           if [ "${active}" -ge 2 ]; then
             gh issue comment "${ISSUE_NUMBER}" --body "You already have ${active} open assigned issues. Please finish or hand those back before claiming another one." >/dev/null 2>&1 || true
             exit 0
@@ -109,7 +112,7 @@ jobs:
             *) claimed=0 ;;
           esac
           if [ "${edited}" -eq 0 ] && [ "${claimed}" -eq 1 ]; then
-            gh issue comment "${ISSUE_NUMBER}" --body "Assigned to @${COMMENTER}. Welcome aboard. Read the \`CONTRIBUTING.md\` of this repository, open a pull request that links this issue, and run the checks it lists before requesting review." >/dev/null 2>&1 || true
+            gh issue comment "${ISSUE_NUMBER}" --body "Assigned to @${COMMENTER}. Welcome aboard. Read https://github.com/ftooling/.github/blob/main/CONTRIBUTING.md and the contributing file of this repository, if it has one, open a pull request that links this issue, and run the checks it lists before requesting review." >/dev/null 2>&1 || true
           else
             gh issue comment "${ISSUE_NUMBER}" --body "I could not assign @${COMMENTER} to this issue, so it is still free. A maintainer can assign you once your account has the access this needs." >/dev/null 2>&1 || true
             exit 1

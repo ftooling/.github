@@ -74,7 +74,7 @@ Questions and ideas for all projects go to the
 - Never commit secrets, local user paths, or unverified binaries.
 - Keep documentation concise and aligned with shipped behavior.
 - Use the structured issue forms of the repository you work in.
-- Keep commits free of AI/bot attribution trailers and local scratch files.
+- Commits have a human author and no AI or bot trailers; keep local scratch files out of commits.
 - Open product-specific changes in the owning repository; use this repository for organization-wide governance, templates, and profile content.
 
 ## Language policy

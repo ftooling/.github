@@ -1,0 +1,19 @@
+name: Contributor assign
+
+on:
+  # Safe here: this workflow only forwards issue comments to the shared
+  # workflow in this repository. Comment text never reaches a shell here, and
+  # the shared workflow reads it through env variables only.
+  issue_comment: # zizmor: ignore[dangerous-triggers]
+    types: [created]
+
+permissions: {}
+
+jobs:
+  assign:
+    name: Shared /assign and /unassign
+    permissions:
+      contents: read
+      issues: write
+    # This repository's own workflow, followed from the same commit.
+    uses: $/.github/workflows/assign.yml
