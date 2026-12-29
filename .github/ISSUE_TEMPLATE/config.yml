@@ -3,9 +3,12 @@ contact_links:
   - name: Documentation
     url: https://ftooling.dev
     about: Guides, product documentation, standards, and troubleshooting.
+  - name: Questions and ideas
+    url: https://github.com/orgs/ftooling/discussions
+    about: Ask usage questions and discuss ideas for all ftooling projects in the ftooling Discussions.
   - name: Report a security vulnerability privately
     url: https://github.com/ftooling/.github/security/advisories/new
     about: Report vulnerabilities through GitHub Security Advisories or security@ftooling.dev.
   - name: Contributing guide
     url: https://github.com/ftooling/.github/blob/main/CONTRIBUTING.md
-    about: Review verification gates and learn how to claim good first issues across ftooling repositories.
+    about: Review the shared way of working and learn how to claim good first issues with /assign; each repository lists its own verification gates.

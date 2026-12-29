@@ -1,11 +1,65 @@
 # Contributing to ftooling
 
-All repositories under `ftooling` accept work via feature branches and pull requests reviewed against green CI checks.
+This file is the one way of working for every repository under `ftooling`.
+Each repository links to it and keeps only its own technical rules in its own
+`CONTRIBUTING.md`. Read that file too: the checks it lists are the checks your
+pull request must pass.
+
+## Issues
+
+- One issue per problem, and say what "done" means.
+- A new issue gets the label `needs-triage`. A maintainer adds labels and a
+  milestone, then removes `needs-triage`.
+- `needs-info` means the maintainers are waiting for the reporter.
+
+## Who works on what
+
+- An assignee means "is working on it now". No assignee means "free".
+- Everybody, maintainers too, is assigned before the first commit. One person
+  per issue.
+- Comment `/assign` on an issue labeled `good first issue` or `help wanted` to
+  claim it. One person per issue, and at most two open claimed issues per
+  person in one repository. For issues without those labels, ask a maintainer
+  first.
+- Comment `/unassign` to give an issue back. It only frees your own
+  assignment.
+- After 14 days without news a maintainer asks how the work is going; after 3
+  more quiet days the issue is freed for someone else.
+- A shared workflow reads the `/assign` and `/unassign` comments in every
+  repository. It ignores bots, claims only open issues with the right labels,
+  checks the result before it announces a claim, and says so when GitHub
+  cannot assign you.
+
+## Pull requests
+
+- One topic per pull request.
+- Link the issue whenever behaviour changes.
+- Use a Conventional Commit title.
+- Fill in the pull request template and answer it truthfully.
+- Large work may be split into stacked pull requests that each pass on their
+  own.
+
+## Review and merge
+
+A pull request merges when all checks are green and no review thread is open.
+Repositories squash-merge and delete the branch after the merge.
+
+## Security
+
+Report vulnerabilities through private reporting, never in a public issue. See
+[`SECURITY.md`](SECURITY.md).
+
+## Talk
+
+Questions and ideas for all projects go to the
+[ftooling Discussions](https://github.com/orgs/ftooling/discussions).
+
+## Ground rules for every repository
 
 - Match maintainer copyright and license headers (`SPDX-License-Identifier: AGPL-3.0-or-later`, `Copyright (C) 2026 Furkan Köykıran`).
 - Never commit secrets, local user paths, or unverified binaries.
 - Keep documentation concise and aligned with shipped behavior.
-- Use structured issue forms. Issues labeled `good first issue` or `help wanted` are open for community contribution; comment `/assign` on eligible issues in product repositories to claim one.
+- Use the structured issue forms of the repository you work in.
 - Keep commits free of AI/bot attribution trailers and local scratch files.
 - Open product-specific changes in the owning repository; use this repository for organization-wide governance, templates, and profile content.
 
