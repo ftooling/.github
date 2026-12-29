@@ -1,0 +1,120 @@
+name: Shared assign commands
+
+# Reusable /assign and /unassign handler for every ftooling repository.
+# Repositories call it from an issue_comment workflow with:
+#   uses: ftooling/.github/.github/workflows/assign.yml@main
+# and pass `contents: read` plus `issues: write` on the calling job.
+#
+# Safe by construction: comment text reaches this file only through env
+# variables and is never interpolated into shell code, the token holds the
+# minimum permissions, and bot comments are ignored.
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  assign:
+    name: Safe /assign and /unassign
+    # Only /assign and /unassign comments from people join the job, so ordinary
+    # comments never wait in the group and never cancel a pending command.
+    if: >-
+      github.event.issue.pull_request == null &&
+      github.event.comment.user.type != 'Bot' &&
+      (contains(github.event.comment.body, '/assign') || contains(github.event.comment.body, '/unassign'))
+    # One command at a time for the whole repository, so two /assign comments
+    # that arrive at the same moment cannot claim one issue twice or let one
+    # person pass the open-issue limit. queue: max keeps up to 100 pending runs
+    # instead of replacing the only pending one.
+    concurrency:
+      group: assign
+      queue: max
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Handle /assign and /unassign
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          COMMENTER: ${{ github.event.comment.user.login }}
+          COMMENTER_TYPE: ${{ github.event.comment.user.type }}
+        run: |
+          set -euo pipefail
+          body="$(printf '%s' "${COMMENT_BODY}" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          case "${body}" in
+            /assign | /unassign) ;;
+            *) exit 0 ;;
+          esac
+          if [ "${COMMENTER_TYPE:-}" = "Bot" ]; then
+            exit 0
+          fi
+          issue_json="$(gh api "repos/${GH_REPO}/issues/${ISSUE_NUMBER}")"
+          state="$(jq -r '.state // "unknown"' <<<"${issue_json}")"
+          if [ "${state}" != "open" ]; then
+            exit 0
+          fi
+          assignees="$(jq -r '[.assignees[].login] | join(",")' <<<"${issue_json}")"
+          is_assignee=0
+          case ",${assignees}," in
+            *",${COMMENTER},"*) is_assignee=1 ;;
+          esac
+          if [ "${body}" = "/unassign" ]; then
+            # /unassign gives back only the commenter's own assignment.
+            if [ "${is_assignee}" -ne 1 ]; then
+              exit 0
+            fi
+            removed=0
+            gh issue edit "${ISSUE_NUMBER}" --remove-assignee "${COMMENTER}" >/dev/null 2>&1 || removed=1
+            left="$(gh api "repos/${GH_REPO}/issues/${ISSUE_NUMBER}" --jq '[.assignees[].login] | join(",")')"
+            case ",${left}," in
+              *",${COMMENTER},"*) left_is_assignee=1 ;;
+              *) left_is_assignee=0 ;;
+            esac
+            if [ "${removed}" -eq 0 ] && [ "${left_is_assignee}" -eq 0 ]; then
+              gh issue comment "${ISSUE_NUMBER}" --body "Released. @${COMMENTER} no longer works on this issue." >/dev/null 2>&1 || true
+            else
+              gh issue comment "${ISSUE_NUMBER}" --body "I could not remove @${COMMENTER} from this issue. A maintainer can unassign manually." >/dev/null 2>&1 || true
+              exit 1
+            fi
+            exit 0
+          fi
+          labels="$(jq -r '[.labels[].name] | join(",")' <<<"${issue_json}")"
+          if ! grep -Eq '(^|,)(good first issue|help wanted)(,|$)' <<<"${labels}"; then
+            gh issue comment "${ISSUE_NUMBER}" --body "Thanks for offering to help. This issue is not currently labeled \`good first issue\` or \`help wanted\`; a maintainer can apply one of those labels if it is open for contribution." >/dev/null 2>&1 || true
+            exit 0
+          fi
+          if [ -n "${assignees}" ]; then
+            gh issue comment "${ISSUE_NUMBER}" --body "This issue is already assigned to @${assignees}. Please pick another open issue with \`help wanted\` or \`good first issue\`." >/dev/null 2>&1 || true
+            exit 0
+          fi
+          login_encoded="$(jq -rn --arg login "${COMMENTER}" '$login|@uri')"
+          if ! issues="$(gh api "repos/${GH_REPO}/issues?assignee=${login_encoded}&state=open&per_page=100")"; then
+            gh issue comment "${ISSUE_NUMBER}" --body "I could not check your open assigned issues right now. Please try again in a few minutes." >/dev/null 2>&1 || true
+            exit 1
+          fi
+          active="$(jq '[.[] | select(.pull_request == null)] | length' <<<"${issues}")"
+          if [ "${active}" -ge 2 ]; then
+            gh issue comment "${ISSUE_NUMBER}" --body "You already have ${active} open assigned issues. Please finish or hand those back before claiming another one." >/dev/null 2>&1 || true
+            exit 0
+          fi
+          edited=0
+          gh issue edit "${ISSUE_NUMBER}" --add-assignee "${COMMENTER}" >/dev/null 2>&1 || edited=1
+          # GitHub can silently drop a person it cannot assign, so read the
+          # issue back and confirm the claim before announcing it.
+          now="$(gh api "repos/${GH_REPO}/issues/${ISSUE_NUMBER}" --jq '[.assignees[].login] | join(",")')"
+          case ",${now}," in
+            *",${COMMENTER},"*) claimed=1 ;;
+            *) claimed=0 ;;
+          esac
+          if [ "${edited}" -eq 0 ] && [ "${claimed}" -eq 1 ]; then
+            gh issue comment "${ISSUE_NUMBER}" --body "Assigned to @${COMMENTER}. Welcome aboard. Read https://github.com/ftooling/.github/blob/main/CONTRIBUTING.md and the contributing file of this repository, if it has one, open a pull request that links this issue, and run the checks it lists before requesting review." >/dev/null 2>&1 || true
+          else
+            gh issue comment "${ISSUE_NUMBER}" --body "I could not assign @${COMMENTER} to this issue, so it is still free. A maintainer can assign you once your account has the access this needs." >/dev/null 2>&1 || true
+            exit 1
+          fi

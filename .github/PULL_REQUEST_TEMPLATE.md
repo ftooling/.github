@@ -6,6 +6,7 @@
 ## Checklist
 
 - [ ] Root cause or design rationale is explained.
+- [ ] Linked issue when this pull request changes behavior.
 - [ ] Tests and linters pass locally.
 - [ ] Documentation reflects any user-visible changes.
 - [ ] No secrets, tokens, personal paths, or private repository URLs are included.
